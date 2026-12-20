@@ -91,3 +91,13 @@ Feature: Teacher can allocate icons to tiles
     And I wait "1" seconds
     And I click on close button for tile "1"
     And I log out tiles
+
+  @javascript
+  Scenario: Teacher opens the default tile icon picker in the course settings
+    Given I log in as "teacher1"
+    And I am on "Business Law" course homepage
+    And I navigate to "Settings" in current page administration
+    And I expand all fieldsets
+    When I click on "#launchiconpicker" "css_element"
+    Then "#icon_picker_modal" "css_element" should be visible
+    And "button.pickericon[title=\"Map\"]" "css_element" should exist in the "#icon_picker_modal" "css_element"
