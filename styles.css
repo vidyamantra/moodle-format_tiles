@@ -2079,6 +2079,13 @@ body.jsenabled.format-tiles #collapsiblesec0 {
     }
 }
 
+/* The overlay's inline 100vw includes the scrollbar. Keep the absolute overlay inside #page. */
+@media (max-width: 991.98px) {
+    body.format-tiles.limitedwidth:not(.path-mod):not(.format-tiles-single-sec) #format_tiles_overlay {
+        max-width: 100%;
+    }
+}
+
 @media screen and (max-width: 680px) {
     .format-tiles .subtiles {
         /* stylelint-disable-next-line declaration-no-important */

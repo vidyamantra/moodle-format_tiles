@@ -116,3 +116,13 @@ Feature: Interface can be enhabced with JS nav if allowed by site admin
 #    And I click on "#editsectiontbtn-1" "css_element"
 #    And I should see "Test book name s1"
 #    And I should see "Add an activity or resource"
+
+  @javascript
+  Scenario: Opening a tile below the desktop breakpoint does not widen the page
+    When I log in as "student1"
+    And I change the window size to "900x700" without runtime scaling
+    And I am on "Course 1" course homepage
+    And I click on tile "1"
+    Then I should see "Test book name s1"
+    And "#format_tiles_overlay" "css_element" should be visible
+    And the Tiles overlay should not cause horizontal scrolling

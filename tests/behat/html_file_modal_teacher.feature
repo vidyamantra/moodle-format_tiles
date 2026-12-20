@@ -49,6 +49,8 @@ Feature: HTML file can be set to open in modal windows with subtiles off
     And I click format tiles activity "Test HTML file"
     And I wait until the page is ready
     Then "Test HTML file" "dialogue" should be visible
+    And "iframe[id^='resourceobject_'][src*='/course/format/tiles/mod_view.php?cmid=']" "css_element" should exist in the "Test HTML file" "dialogue"
+    And "iframe[id^='resourceobject_'][src*='/course/format/tiles/mod_view.php?cmid=']" "css_element" should be visible
 #    TODO test that we can see "Test HTML file content" too (is in embedded HTML document virtual element)?
 
     And format_tiles progress for "resource" called "Test HTML file" in "Course 1" is "0" in the database
@@ -77,6 +79,8 @@ Feature: HTML file can be set to open in modal windows with subtiles off
     And I click format tiles activity "Test HTML file"
     And I wait until the page is ready
     Then "Test HTML file" "dialogue" should be visible
+    And "iframe[id^='resourceobject_'][src*='/course/format/tiles/mod_view.php?cmid=']" "css_element" should exist in the "Test HTML file" "dialogue"
+    And "iframe[id^='resourceobject_'][src*='/course/format/tiles/mod_view.php?cmid=']" "css_element" should be visible
     #    TODO test that we can see "Test HTML file content" too (is in embedded HTML document virtual element)?
     And format_tiles progress for "resource" called "Test HTML file" in "Course 1" is "0" in the database
     And I click on "Mark as done" "button" in the "Test HTML file" "dialogue"

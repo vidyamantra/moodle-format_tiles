@@ -671,4 +671,21 @@ class behat_format_tiles extends behat_base {
         $behatforms = behat_context_helper::get('behat_forms');
         $behatforms->i_set_the_field_to($field, $value);
     }
+
+    /**
+     * Check the document width while a tile is open.
+     *
+     * @Then /^the Tiles overlay should not cause horizontal scrolling$/
+     */
+    public function check_overlay_width(): void {
+        $overflow = $this->getSession()->evaluateScript(
+            'document.documentElement.scrollWidth - document.documentElement.clientWidth'
+        );
+        if ($overflow > 0) {
+            throw new \Behat\Mink\Exception\ExpectationException(
+                "The page overflows by {$overflow}px with the Tiles overlay open.",
+                $this->getSession()
+            );
+        }
+    }
 }
