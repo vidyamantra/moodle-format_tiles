@@ -1,0 +1,39 @@
+name: Build Tiles AMD
+on:
+  push:
+    branches: [ci/tiles-amd]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: moodle/moodle
+          ref: e1db652ad257c0343e3fbb2c16c70629f91a551c
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: public/course/format/tiles
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: |
+          cd public/course/format/tiles
+          php -l version.php
+          rm amd/build/{course_mod_modal,edit_icon_picker}.min.js{,.map}
+          ../../../../node_modules/.bin/grunt rollup
+          for name in course_mod_modal edit_icon_picker; do
+            node --check "amd/build/$name.min.js"
+            grep -q 'core/modal' "amd/build/$name.min.js"
+            ! grep -q 'core/modal_factory' "amd/build/$name.min.js"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiles-build
+          path: |
+            public/course/format/tiles/amd/build/course_mod_modal.min.js*
+            public/course/format/tiles/amd/build/edit_icon_picker.min.js*
