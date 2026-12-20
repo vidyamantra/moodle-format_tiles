@@ -93,11 +93,15 @@ Feature: Teacher can allocate icons to tiles
     And I log out tiles
 
   @javascript
-  Scenario: Teacher opens the default tile icon picker in the course settings
+  Scenario: Teacher changes the default tile icon in the course settings
     Given I log in as "teacher1"
     And I am on "Business Law" course homepage
     And I navigate to "Settings" in current page administration
     And I expand all fieldsets
+    And I wait until "#launchiconpicker" "css_element" exists
+    And I wait until the page is ready
     When I click on "#launchiconpicker" "css_element"
-    Then "#icon_picker_modal" "css_element" should be visible
-    And "button.pickericon[title=\"Map\"]" "css_element" should exist in the "#icon_picker_modal" "css_element"
+    And I wait until "#icon_picker_modal.show #pickericon-map-o" "css_element" exists
+    Then "#icon_picker_modal #pickericon-map-o" "css_element" should be visible
+    And I click on "#icon_picker_modal #pickericon-map-o" "css_element"
+    And I wait until "#id_defaulttileicon option[value='map-o']:checked" "css_element" exists
