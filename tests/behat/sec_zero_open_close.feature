@@ -58,7 +58,8 @@ Feature: Section zero can be collapsed or expanded in tiles format
     And "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
     And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
     And I change the viewport size to "390x800" without runtime scaling
-    Then "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
+    Then "#section-zero-container .buttonhidesec0" "css_element" should appear before "#section-0" "css_element"
+    And "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
     And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
 
     When I click on "#section-zero-container .buttonhidesec0" "css_element"

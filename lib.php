@@ -858,7 +858,7 @@ class format_tiles extends core_courseformat\base {
      * @throws moodle_exception
      */
     public function page_set_course(moodle_page $page) {
-        global $SESSION, $DB;
+        global $CFG, $SESSION, $DB;
         $tilesactionparam = optional_param('format-tiles-action', '', PARAM_TEXT);
         if ($tilesactionparam) {
             require_sesskey();
@@ -909,6 +909,10 @@ class format_tiles extends core_courseformat\base {
                 if (!$courseusessubtiles) {
                     $page->add_body_class("format-tiles-single-sec");
                 }
+            }
+            // Boost anchors the drawers to the page content from Moodle 5.3.
+            if ($CFG->branch >= 503) {
+                $page->add_body_class("format-tiles-anchored-drawers");
             }
             if (\format_tiles\local\util::using_high_contrast()) {
                 $page->add_body_class("format-tiles-high-contrast");
