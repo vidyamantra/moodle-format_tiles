@@ -126,3 +126,16 @@ Feature: Interface can be enhabced with JS nav if allowed by site admin
     Then I should see "Test book name s1"
     And "#format_tiles_overlay" "css_element" should be visible
     And the Tiles overlay should not cause horizontal scrolling
+
+  @javascript
+  Scenario Outline: Landing page does not overflow horizontally at <viewport>
+    When I log in as "student1"
+    And I change the viewport size to "<viewport>" without runtime scaling
+    And I am on "Course 1" course homepage
+    And I should see "Announcements Sec 0" in the "#section-zero-container > .row" "css_element"
+    Then the Tiles course page should not cause horizontal scrolling
+
+    Examples:
+      | viewport |
+      | 390x750  |
+      | 680x750  |

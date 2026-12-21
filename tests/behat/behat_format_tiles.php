@@ -673,9 +673,9 @@ class behat_format_tiles extends behat_base {
     }
 
     /**
-     * Check the document width while a tile is open.
+     * Check that the document width does not exceed the viewport width.
      *
-     * @Then /^the Tiles overlay should not cause horizontal scrolling$/
+     * @Then /^the Tiles (?:course page|overlay) should not cause horizontal scrolling$/
      */
     public function check_overlay_width(): void {
         $overflow = $this->getSession()->evaluateScript(
@@ -683,7 +683,7 @@ class behat_format_tiles extends behat_base {
         );
         if ($overflow > 0) {
             throw new \Behat\Mink\Exception\ExpectationException(
-                "The page overflows by {$overflow}px with the Tiles overlay open.",
+                "The document width exceeds the viewport width by {$overflow}px.",
                 $this->getSession()
             );
         }

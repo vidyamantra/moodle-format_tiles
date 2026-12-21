@@ -2256,3 +2256,10 @@ allow tiles to be taller and thinner so can fit two side by side in portrait on 
         font-size: 0.9em;
     }
 }
+
+/* Below the md breakpoint the section zero row can extend beyond the page padding. */
+@media (max-width: 767.98px) {
+    .format-tiles #section-zero-container > .row {
+        --bs-gutter-x: 0;
+    }
+}
