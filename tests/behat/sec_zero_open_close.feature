@@ -44,3 +44,23 @@ Feature: Section zero can be collapsed or expanded in tiles format
     And I wait "2" seconds
     And I should see "Announcements Sec 0" in the "#section-0" "css_element"
     And I log out tiles
+
+  @javascript
+  Scenario: The section zero toggle reflects the current state after resizing
+    Given I click on "Close course index" "button"
+    And I wait "2" seconds
+    And ".d-sm-block .buttonhidesec0.open" "css_element" should be visible
+    When I click on ".d-sm-block .buttonhidesec0" "css_element"
+    And I wait "1" seconds
+    And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
+    And I change the viewport size to "390x800" without runtime scaling
+    Then ".d-sm-none .buttonhidesec0.closed" "css_element" should be visible
+    And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
+
+    When I click on ".d-sm-none .buttonhidesec0" "css_element"
+    And I wait "1" seconds
+    And I should see "Announcements Sec 0" in the "#section-0" "css_element"
+    And I change the viewport size to "1200x800" without runtime scaling
+    Then ".d-sm-block .buttonhidesec0.open" "css_element" should be visible
+    And I should see "Announcements Sec 0" in the "#section-0" "css_element"
+    And I log out tiles

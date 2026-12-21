@@ -943,18 +943,18 @@ define(["jquery", "core/templates", "core/ajax", "format_tiles/browser_storage",
                     const buttonHideSecZero = $(Selector.HIDE_SEC0_BTN);
                     if (buttonHideSecZero.length) {
                         setSectionZeroFromUserPref();
-                        $('#page').on(Event.CLICK, Selector.HIDE_SEC0_BTN, function (e) {
+                        $('#page').on(Event.CLICK, Selector.HIDE_SEC0_BTN, function () {
                             if (sectionZero.css(CSS.DISPLAY) === "none") {
                                 // Sec zero is collapsed so expand it on user click.
                                 sectionZero.slideDown(250);
                                 $(Selector.ABOVE_TILES).removeClass('sec-zero-closed');
-                                $(e.currentTarget).addClass(ClassNames.OPEN).removeClass(ClassNames.CLOSED);
+                                buttonHideSecZero.addClass(ClassNames.OPEN).removeClass(ClassNames.CLOSED);
                                 browserStorage.setSecZeroCollapseStatus("collapsed");
                             } else {
                                 // Sec zero is expanded so collapse it on user click.
                                 sectionZero.slideUp(250);
                                 $(Selector.ABOVE_TILES).addClass('sec-zero-closed');
-                                $(e.currentTarget).addClass(ClassNames.CLOSED).removeClass(ClassNames.OPEN);
+                                buttonHideSecZero.addClass(ClassNames.CLOSED).removeClass(ClassNames.OPEN);
                                 browserStorage.setSecZeroCollapseStatus("expanded");
                             }
                         });
