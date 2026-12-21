@@ -690,6 +690,23 @@ class behat_format_tiles extends behat_base {
     }
 
     /**
+     * Give section zero a summary with a Bootstrap card, which is positioned and fills the width of the section.
+     *
+     * @Given /^section zero of course "(?P<coursefullname_string>(?:[^"]|\\")*)" has a card in its summary in tiles format$/
+     * @param string $coursefullname
+     */
+    public function section_zero_has_card_in_summary(string $coursefullname): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/course/lib.php');
+        $course = $DB->get_record('course', ['fullname' => $coursefullname], '*', MUST_EXIST);
+        $section = $DB->get_record('course_sections', ['course' => $course->id, 'section' => 0], '*', MUST_EXIST);
+        course_update_section($course, $section, [
+            'summary' => '<div class="card"><div class="card-body">Welcome to the course</div></div>',
+            'summaryformat' => FORMAT_HTML,
+        ]);
+    }
+
+    /**
      * Check that no other element covers any part of the course controls button.
      *
      * @Then /^the Tiles controls button should not be covered$/
@@ -698,6 +715,9 @@ class behat_format_tiles extends behat_base {
         $covered = $this->getSession()->evaluateScript(<<<'JS'
             (() => {
                 const button = document.querySelector('#section-zero-container .above-tiles-buttons [data-bs-toggle="dropdown"]');
+                if (!button) {
+                    return -1;
+                }
                 button.scrollIntoView({block: 'center', behavior: 'instant'});
                 const box = button.getBoundingClientRect();
                 let covered = 0;
@@ -717,6 +737,12 @@ class behat_format_tiles extends behat_base {
                 return covered;
             })()
         JS);
+        if ($covered < 0) {
+            throw new \Behat\Mink\Exception\ExpectationException(
+                'The Tiles controls button is not on the page. It is not shown in edit mode.',
+                $this->getSession()
+            );
+        }
         if ($covered > 0) {
             throw new \Behat\Mink\Exception\ExpectationException(
                 "Another element covers the Tiles controls button at {$covered} of the points checked.",
