@@ -42,16 +42,10 @@
 {{^is_single_section}}
 <div id="section-zero-container" class="{{^usingjsnav}}format-tiles-no-js{{/usingjsnav}}{{^section_zero_show}} section-zero-empty{{/section_zero_show}}">
 
-    {{! on xs devices, show buttons separately at top }}
-    <div class="d-block d-sm-none">
-        <div class="above-tiles-buttons text-end{{^section_zero_show}} section-zero-empty{{/section_zero_show}}">
-            {{>format_tiles/above_tiles_buttons}}
-        </div>
-    </div>
     <div class="row">
-        <div class="col-sm-11">{{> format_tiles/section_zero}}</div>
-        <div class="col-sm-1 d-none d-sm-block">
-            {{! on sm and larger devices, show buttons to right of sec zero }}
+        <div class="col-12 col-sm col-md-11 order-2 order-sm-1">{{> format_tiles/section_zero}}</div>
+        <div class="col-12 col-sm-auto col-md-1 order-1 order-sm-2">
+            {{! Single copy: above section zero on xs, to its right on sm and larger }}
             <div class="above-tiles-buttons text-end{{^section_zero_show}} section-zero-empty{{/section_zero_show}}">
                 {{>format_tiles/above_tiles_buttons}}
             </div>

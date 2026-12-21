@@ -36,12 +36,15 @@ Feature: Section zero can be collapsed or expanded in tiles format
   @javascript
   Scenario: Collapse section zero then expand it again
     And I wait "2" seconds
-    And I click on ".d-sm-block .buttonhidesec0" "css_element"
+    And "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
+    And I click on "#section-zero-container .buttonhidesec0" "css_element"
     And I wait "2" seconds
+    And "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
     And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
 
-    And I click on ".d-sm-block .buttonhidesec0" "css_element"
+    And I click on "#section-zero-container .buttonhidesec0" "css_element"
     And I wait "2" seconds
+    And "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
     And I should see "Announcements Sec 0" in the "#section-0" "css_element"
     And I log out tiles
 
@@ -49,18 +52,20 @@ Feature: Section zero can be collapsed or expanded in tiles format
   Scenario: The section zero toggle reflects the current state after resizing
     Given I click on "Close course index" "button"
     And I wait "2" seconds
-    And ".d-sm-block .buttonhidesec0.open" "css_element" should be visible
-    When I click on ".d-sm-block .buttonhidesec0" "css_element"
+    And "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
+    When I click on "#section-zero-container .buttonhidesec0" "css_element"
     And I wait "1" seconds
+    And "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
     And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
     And I change the viewport size to "390x800" without runtime scaling
-    Then ".d-sm-none .buttonhidesec0.closed" "css_element" should be visible
+    Then "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
     And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
 
-    When I click on ".d-sm-none .buttonhidesec0" "css_element"
+    When I click on "#section-zero-container .buttonhidesec0" "css_element"
     And I wait "1" seconds
+    And "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
     And I should see "Announcements Sec 0" in the "#section-0" "css_element"
     And I change the viewport size to "1200x800" without runtime scaling
-    Then ".d-sm-block .buttonhidesec0.open" "css_element" should be visible
+    Then "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
     And I should see "Announcements Sec 0" in the "#section-0" "css_element"
     And I log out tiles

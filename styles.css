@@ -2263,3 +2263,10 @@ allow tiles to be taller and thinner so can fit two side by side in portrait on 
         --bs-gutter-x: 0;
     }
 }
+
+/* Keep controls clear of Adaptable's 32px drawer toggle and its two 16px margins. */
+@media (max-width: 767.98px) {
+    body.theme_adaptable.format-tiles:has(.drawer-right-toggle) #section-zero-container .above-tiles-buttons {
+        padding-inline-end: 64px;
+    }
+}
