@@ -688,4 +688,40 @@ class behat_format_tiles extends behat_base {
             );
         }
     }
+
+    /**
+     * Check that no other element covers any part of the course controls button.
+     *
+     * @Then /^the Tiles controls button should not be covered$/
+     */
+    public function check_controls_button_not_covered(): void {
+        $covered = $this->getSession()->evaluateScript(<<<'JS'
+            (() => {
+                const button = document.querySelector('#section-zero-container .above-tiles-buttons [data-bs-toggle="dropdown"]');
+                button.scrollIntoView({block: 'center', behavior: 'instant'});
+                const box = button.getBoundingClientRect();
+                let covered = 0;
+                for (let x = 0; x < 10; x++) {
+                    for (let y = 0; y < 10; y++) {
+                        // The button is round, so skip the corners of its box.
+                        if (Math.hypot(x - 4.5, y - 4.5) > 4.5) {
+                            continue;
+                        }
+                        const top = document.elementFromPoint(
+                            box.left + box.width * (x + 0.5) / 10,
+                            box.top + box.height * (y + 0.5) / 10
+                        );
+                        covered += button.contains(top) ? 0 : 1;
+                    }
+                }
+                return covered;
+            })()
+        JS);
+        if ($covered > 0) {
+            throw new \Behat\Mink\Exception\ExpectationException(
+                "Another element covers the Tiles controls button at {$covered} of the points checked.",
+                $this->getSession()
+            );
+        }
+    }
 }

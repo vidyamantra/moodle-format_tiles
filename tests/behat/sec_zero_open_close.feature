@@ -70,3 +70,13 @@ Feature: Section zero can be collapsed or expanded in tiles format
     Then "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
     And I should see "Announcements Sec 0" in the "#section-0" "css_element"
     And I log out tiles
+
+  @javascript
+  Scenario: The controls menu opens when section zero content sits beside it in edit mode
+    Given I log out tiles
+    And I log in as "admin"
+    And I change the viewport size to "992x800" without runtime scaling
+    When I am on "Course 1" course homepage with editing mode on
+    Then the Tiles controls button should not be covered
+    And I click on "#section-zero-container .above-tiles-buttons [data-bs-toggle='dropdown']" "css_element"
+    And "#section-zero-container .above-tiles-buttons .dropdown-menu" "css_element" should be visible

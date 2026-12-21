@@ -2041,6 +2041,10 @@ body.jsenabled.format-tiles #collapsiblesec0 {
         right: 0;
         min-width: 100px;
     }
+    /* Keep the buttons above positioned section zero content, but below the overlay while a tile is open. */
+    body.jsenabled.format-tiles:not(.format-tiles-tile-open) .above-tiles-buttons {
+        z-index: 3;
+    }
     body.jsenabled.format-tiles .section-zero-empty .above-tiles-buttons {
         min-width: 50px;
     }
