@@ -671,4 +671,83 @@ class behat_format_tiles extends behat_base {
         $behatforms = behat_context_helper::get('behat_forms');
         $behatforms->i_set_the_field_to($field, $value);
     }
+
+    /**
+     * Check that the document width does not exceed the viewport width.
+     *
+     * @Then /^the Tiles (?:course page|overlay) should not cause horizontal scrolling$/
+     */
+    public function check_overlay_width(): void {
+        $overflow = $this->getSession()->evaluateScript(
+            'document.documentElement.scrollWidth - document.documentElement.clientWidth'
+        );
+        if ($overflow > 0) {
+            throw new \Behat\Mink\Exception\ExpectationException(
+                "The document width exceeds the viewport width by {$overflow}px.",
+                $this->getSession()
+            );
+        }
+    }
+
+    /**
+     * Give section zero a summary with a Bootstrap card, which is positioned and fills the width of the section.
+     *
+     * @Given /^section zero of course "(?P<coursefullname_string>(?:[^"]|\\")*)" has a card in its summary in tiles format$/
+     * @param string $coursefullname
+     */
+    public function section_zero_has_card_in_summary(string $coursefullname): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/course/lib.php');
+        $course = $DB->get_record('course', ['fullname' => $coursefullname], '*', MUST_EXIST);
+        $section = $DB->get_record('course_sections', ['course' => $course->id, 'section' => 0], '*', MUST_EXIST);
+        course_update_section($course, $section, [
+            'summary' => '<div class="card"><div class="card-body">Welcome to the course</div></div>',
+            'summaryformat' => FORMAT_HTML,
+        ]);
+    }
+
+    /**
+     * Check that no other element covers any part of the course controls button.
+     *
+     * @Then /^the Tiles controls button should not be covered$/
+     */
+    public function check_controls_button_not_covered(): void {
+        $covered = $this->getSession()->evaluateScript(<<<'JS'
+            (() => {
+                const button = document.querySelector('#section-zero-container .above-tiles-buttons [data-bs-toggle="dropdown"]');
+                if (!button) {
+                    return -1;
+                }
+                button.scrollIntoView({block: 'center', behavior: 'instant'});
+                const box = button.getBoundingClientRect();
+                let covered = 0;
+                for (let x = 0; x < 10; x++) {
+                    for (let y = 0; y < 10; y++) {
+                        // The button is round, so skip the corners of its box.
+                        if (Math.hypot(x - 4.5, y - 4.5) > 4.5) {
+                            continue;
+                        }
+                        const top = document.elementFromPoint(
+                            box.left + box.width * (x + 0.5) / 10,
+                            box.top + box.height * (y + 0.5) / 10
+                        );
+                        covered += button.contains(top) ? 0 : 1;
+                    }
+                }
+                return covered;
+            })()
+        JS);
+        if ($covered < 0) {
+            throw new \Behat\Mink\Exception\ExpectationException(
+                'The Tiles controls button is not on the page. It is not shown in edit mode.',
+                $this->getSession()
+            );
+        }
+        if ($covered > 0) {
+            throw new \Behat\Mink\Exception\ExpectationException(
+                "Another element covers the Tiles controls button at {$covered} of the points checked.",
+                $this->getSession()
+            );
+        }
+    }
 }

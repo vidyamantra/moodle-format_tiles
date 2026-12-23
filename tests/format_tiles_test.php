@@ -56,6 +56,23 @@ final class format_tiles_test extends \advanced_testcase {
     ];
 
     /**
+     * Test that only Moodle versions with anchored drawers get the matching body class.
+     * @covers \format_tiles::page_set_course
+     */
+    public function test_anchored_drawers_body_class(): void {
+        global $CFG;
+        $this->resetAfterTest(true);
+        $course = $this->getDataGenerator()->create_course($this->tilescourseformatoptions);
+
+        foreach (['502' => false, '503' => true] as $branch => $expected) {
+            $CFG->branch = (string)$branch;
+            $page = new \moodle_page();
+            $page->set_course($course);
+            $this->assertSame($expected, in_array('format-tiles-anchored-drawers', explode(' ', $page->bodyclasses)));
+        }
+    }
+
+    /**
      * Test updating the section format options e.g. changing the tile icon for a tile.
      * @covers \format_tiles\local\format_option::set
      * @throws \moodle_exception

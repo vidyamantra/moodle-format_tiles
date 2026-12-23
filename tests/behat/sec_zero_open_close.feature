@@ -36,11 +36,51 @@ Feature: Section zero can be collapsed or expanded in tiles format
   @javascript
   Scenario: Collapse section zero then expand it again
     And I wait "2" seconds
-    And I click on ".d-sm-block .buttonhidesec0" "css_element"
+    And "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
+    And I click on "#section-zero-container .buttonhidesec0" "css_element"
     And I wait "2" seconds
+    And "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
     And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
 
-    And I click on ".d-sm-block .buttonhidesec0" "css_element"
+    And I click on "#section-zero-container .buttonhidesec0" "css_element"
     And I wait "2" seconds
+    And "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
     And I should see "Announcements Sec 0" in the "#section-0" "css_element"
     And I log out tiles
+
+  @javascript
+  Scenario: The section zero toggle reflects the current state after resizing
+    Given I click on "Close course index" "button"
+    And I wait "2" seconds
+    And "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
+    When I click on "#section-zero-container .buttonhidesec0" "css_element"
+    And I wait "1" seconds
+    And "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
+    And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
+    And I change the viewport size to "390x800" without runtime scaling
+    Then "#section-zero-container .buttonhidesec0" "css_element" should appear before "#section-0" "css_element"
+    And "#section-zero-container .buttonhidesec0.closed[aria-expanded='false'][aria-controls='section-0']" "css_element" should be visible
+    And I should not see "Announcements Sec 0" in the "#section-0" "css_element"
+
+    When I click on "#section-zero-container .buttonhidesec0" "css_element"
+    And I wait "1" seconds
+    And "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
+    And I should see "Announcements Sec 0" in the "#section-0" "css_element"
+    And I change the viewport size to "1200x800" without runtime scaling
+    Then "#section-zero-container .buttonhidesec0.open[aria-expanded='true'][aria-controls='section-0']" "css_element" should be visible
+    And I should see "Announcements Sec 0" in the "#section-0" "css_element"
+    And I log out tiles
+
+  # The menu exists only outside edit mode. Without tile fitting, the content column reaches under it at this width.
+  @javascript
+  Scenario: The controls menu opens when positioned section zero content reaches under it
+    Given the following config values are set as admin:
+      | config          | value | plugin       |
+      | fittilestowidth | 0     | format_tiles |
+    And section zero of course "Course 1" has a card in its summary in tiles format
+    And I change the viewport size to "992x800" without runtime scaling
+    When I am on "Course 1" course homepage
+    Then I should see "Welcome to the course" in the "#section-0 .card" "css_element"
+    And the Tiles controls button should not be covered
+    And I click on "#section-zero-container .above-tiles-buttons [data-bs-toggle='dropdown']" "css_element"
+    And "#section-zero-container .above-tiles-buttons .dropdown-menu" "css_element" should be visible

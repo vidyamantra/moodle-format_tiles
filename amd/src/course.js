@@ -532,16 +532,16 @@ define(["jquery", "core/templates", "core/ajax", "format_tiles/browser_storage",
                 // Collapse section zero if user had it collapsed before - relies on local storage so only if enabled.
                 if (browserStorage.getSecZeroCollapseStatus() === true) {
                     sectionZero.slideUp(0);
-                    buttonHideSecZero.addClass(ClassNames.CLOSED).removeClass(ClassNames.OPEN); // Button image.
+                    buttonHideSecZero.addClass(ClassNames.CLOSED).removeClass(ClassNames.OPEN).attr('aria-expanded', 'false'); // Button image.
                     $(Selector.ABOVE_TILES).addClass('sec-zero-closed');
                 } else {
                     sectionZero.slideDown(300);
-                    buttonHideSecZero.addClass(ClassNames.OPEN).removeClass(ClassNames.CLOSED); // Button image.
+                    buttonHideSecZero.addClass(ClassNames.OPEN).removeClass(ClassNames.CLOSED).attr('aria-expanded', 'true'); // Button image.
                     $(Selector.ABOVE_TILES).removeClass('sec-zero-closed');
                 }
             } else {
                 // Storage not available, so we don't know if sec zero was previously collapsed - expand it.
-                buttonHideSecZero.addClass(ClassNames.OPEN).removeClass(ClassNames.CLOSED);
+                buttonHideSecZero.addClass(ClassNames.OPEN).removeClass(ClassNames.CLOSED).attr('aria-expanded', 'true');
                 sectionZero.slideDown(300);
                 $(Selector.ABOVE_TILES).removeClass('sec-zero-closed');
             }
@@ -943,18 +943,18 @@ define(["jquery", "core/templates", "core/ajax", "format_tiles/browser_storage",
                     const buttonHideSecZero = $(Selector.HIDE_SEC0_BTN);
                     if (buttonHideSecZero.length) {
                         setSectionZeroFromUserPref();
-                        $('#page').on(Event.CLICK, Selector.HIDE_SEC0_BTN, function (e) {
+                        $('#page').on(Event.CLICK, Selector.HIDE_SEC0_BTN, function () {
                             if (sectionZero.css(CSS.DISPLAY) === "none") {
                                 // Sec zero is collapsed so expand it on user click.
                                 sectionZero.slideDown(250);
                                 $(Selector.ABOVE_TILES).removeClass('sec-zero-closed');
-                                $(e.currentTarget).addClass(ClassNames.OPEN).removeClass(ClassNames.CLOSED);
+                                buttonHideSecZero.addClass(ClassNames.OPEN).removeClass(ClassNames.CLOSED).attr('aria-expanded', 'true');
                                 browserStorage.setSecZeroCollapseStatus("collapsed");
                             } else {
                                 // Sec zero is expanded so collapse it on user click.
                                 sectionZero.slideUp(250);
                                 $(Selector.ABOVE_TILES).addClass('sec-zero-closed');
-                                $(e.currentTarget).addClass(ClassNames.CLOSED).removeClass(ClassNames.OPEN);
+                                buttonHideSecZero.addClass(ClassNames.CLOSED).removeClass(ClassNames.OPEN).attr('aria-expanded', 'false');
                                 browserStorage.setSecZeroCollapseStatus("expanded");
                             }
                         });
